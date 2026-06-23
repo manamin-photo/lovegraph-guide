@@ -1,0 +1,392 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body, .hp-wrap {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: #FAFAF8;
+    color: #3a3a38;
+    line-height: 1.8;
+  }
+
+  .hp-wrap { max-width: 720px; margin: 0 auto; padding: 0 0 60px; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #F5EFE6 0%, #EAF3DE 100%);
+    padding: 48px 32px 40px;
+    text-align: center;
+    border-bottom: 1px solid #ddd9d0;
+  }
+  .hero-label {
+    font-size: 12px;
+    letter-spacing: .15em;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: #3a3020;
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: #888;
+  }
+
+  /* NAV ANCHORS */
+  .toc {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px 24px;
+    background: #fff;
+    border-bottom: 1px solid #e8e4dc;
+  }
+  .toc a {
+    font-size: 12px;
+    color: #7a6a50;
+    text-decoration: none;
+    padding: 4px 12px;
+    border: 1px solid #d5cfc4;
+    border-radius: 20px;
+    transition: background .2s, color .2s;
+  }
+  .toc a:hover { background: #F5EFE6; color: #4a3c28; }
+
+  /* SECTION */
+  .section {
+    padding: 40px 32px 32px;
+    border-bottom: 1px solid #e8e4dc;
+  }
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 19px;
+    font-weight: 400;
+    color: #4a3c28;
+    margin-bottom: 24px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #C8DCB4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title span { font-size: 20px; }
+
+  /* PROFILE */
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #C8DCB4;
+  }
+  .profile-intro h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #3a3020;
+    margin-bottom: 4px;
+  }
+  .profile-intro .read-as {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 14px;
+  }
+  .profile-list { list-style: none; }
+  .profile-list li {
+    font-size: 14px;
+    padding: 5px 0;
+    border-bottom: 1px solid #f0ebe2;
+    display: flex;
+    gap: 8px;
+  }
+  .profile-list li:last-child { border-bottom: none; }
+  .profile-key {
+    color: #888;
+    min-width: 56px;
+    font-size: 12px;
+    padding-top: 2px;
+  }
+
+  /* PHILOSOPHY */
+  .quote-card {
+    background: #F7F3EC;
+    border-left: 3px solid #C8A87A;
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.85;
+    color: #5a4a30;
+  }
+  .highlight { color: #B87A3A; font-weight: 500; }
+
+  .request-card {
+    background: #EDF5E8;
+    border: 1px solid #C8DCB4;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  .request-card h4 {
+    font-size: 13px;
+    font-weight: 500;
+    color: #4a7a30;
+    margin-bottom: 10px;
+  }
+  .request-card p { color: #4a5a40; line-height: 1.8; margin-bottom: 8px; }
+  .request-card p:last-child { margin-bottom: 0; }
+
+  /* CANCEL */
+  .info-box {
+    background: #FFF8F0;
+    border: 1px solid #F0CFA0;
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-size: 14px;
+    color: #6a4820;
+    margin-bottom: 16px;
+  }
+  .info-box strong { color: #B87A3A; display: block; margin-bottom: 6px; }
+  .toggle-box summary {
+    cursor: pointer;
+    font-size: 13px;
+    color: #C87060;
+    padding: 10px 14px;
+    background: #FFF0EC;
+    border: 1px solid #F0C0B0;
+    border-radius: 8px;
+    list-style: none;
+  }
+  .toggle-box summary::after { content: ' ▾'; }
+  .toggle-box[open] summary::after { content: ' ▴'; }
+  .toggle-body {
+    font-size: 13px;
+    color: #6a4030;
+    padding: 12px 14px;
+    border: 1px solid #F0C0B0;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    line-height: 1.8;
+  }
+
+  /* FLOW */
+  .flow { list-style: none; counter-reset: step; }
+  .flow li {
+    counter-increment: step;
+    display: flex;
+    gap: 16px;
+    padding: 0 0 24px;
+    position: relative;
+  }
+  .flow li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 32px;
+    bottom: 0;
+    width: 1px;
+    background: #C8DCB4;
+  }
+  .flow-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #C8DCB4;
+    color: #3a6020;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    content: counter(step);
+  }
+  .flow-num::after { content: counter(step); }
+  .flow-content h4 {
+    font-size: 15px;
+    font-weight: 500;
+    color: #3a3020;
+    margin-bottom: 4px;
+    padding-top: 4px;
+  }
+  .flow-content p { font-size: 13px; color: #666; line-height: 1.8; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 12px;
+    color: #aaa;
+  }
+  .footer a { color: #8a7a60; text-decoration: none; }
+  .insta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 10px 24px;
+    background: #4a3c28;
+    color: #fff;
+    border-radius: 24px;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background .2s;
+  }
+  .insta-btn:hover { background: #6a5a40; }
+
+  @media (max-width: 500px) {
+    .profile-grid { grid-template-columns: 1fr; }
+    .profile-img { width: 90px; height: 90px; }
+    .section { padding: 32px 20px 24px; }
+    .hero { padding: 36px 20px 28px; }
+  }
+</style>
+
+<div class="hp-wrap">
+
+  <div class="hero">
+    <p class="hero-label">Lovegraph カメラマン</p>
+    <h1>まなみんの撮影について</h1>
+    <p class="hero-sub">ご予約のお客様へ、撮影前にぜひご一読ください</p>
+  </div>
+
+  <nav class="toc">
+    <a href="#about">まなみんについて</a>
+    <a href="#style">撮影スタイル</a>
+    <a href="#cancel">キャンセル・延期</a>
+    <a href="#flow">納品までの流れ</a>
+  </nav>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <h2 class="section-title"><span>🌿</span> まなみんについて</h2>
+    <div class="profile-grid">
+      <img class="profile-img"
+        src="https://prod-files-secure.s3.us-west-2.amazonaws.com/d9681ba1-432e-47c9-a7e6-382a0d65d755/1ba91062-d948-4d8d-b57d-9f71a85fc397/%E5%90%8D%E7%A7%B0%E6%9C%AA%E8%A8%AD%E5%AE%9A_1.jpg"
+        alt="まなみん（佐藤愛美）のプロフィール写真"
+        onerror="this.style.display='none'"
+      />
+      <div class="profile-intro">
+        <h3>まなみん（佐藤愛美）</h3>
+        <p class="read-as">「まなみん」「まなみさん」とお気軽に呼んでください😊</p>
+        <ul class="profile-list">
+          <li><span class="profile-key">出身</span><span>北海道 札幌市</span></li>
+          <li><span class="profile-key">在住</span><span>大阪府 茨木市（2023年4月〜）</span></li>
+          <li><span class="profile-key">仕事</span><span>カメラマン / カフェ店員<br><small style="color:#888;">元マンション設計士・一級建築士資格あり ✨</small></span></li>
+          <li><span class="profile-key">趣味</span><span>バスケ鑑賞・アイドル鑑賞・旅行（鉄道・建築が好きです）</span></li>
+          <li><span class="profile-key">家族</span><span>兄2人、甥（2歳）・姪（6歳・0歳）がいます。小さい子大好きです🥰</span></li>
+          <li><span class="profile-key">ペット</span><span>実家では猫を飼っていました。動物も大好きです🫶</span></li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top: 20px; text-align: center;">
+      <a class="insta-btn" href="https://www.instagram.com/manamin__photo/" target="_blank">
+        📷 Instagram @manamin__photo
+      </a>
+      <p style="font-size:12px; color:#aaa; margin-top:8px;">フォローいただくとお得な情報をご案内することも♩</p>
+    </div>
+  </section>
+
+  <!-- STYLE -->
+  <section class="section" id="style">
+    <h2 class="section-title"><span>📸</span> まなみんが撮るラブグラフはこんな感じです</h2>
+    <p style="font-size:14px; margin-bottom:12px;">撮影の日は、<strong style="color:#4a3c28;">「ちょっとハメを外してもいい日」</strong>だと思っています！</p>
+    <div class="quote-card">
+      私自身も撮ってもらったことが何度かあるのですが、写真そのものがどんなだったかよりも何倍も、<span class="highlight">その日どんな気持ちだったか</span>のほうが覚えているのです😳
+    </div>
+    <p style="font-size:14px; margin: 14px 0;">
+      当日はちょっと羽目外しちゃっても楽しければ、写真は笑顔だし、時間がたったときに思い出話にも花が咲きませんか？<br><br>
+      せっかくの写真撮影でもあるので、<span class="highlight">自由に楽しく過ごせる1時間半に</span>なれば！という想いで撮影に向かっています。一瞬のいい表情・仕草を切り取れるのがプロの技なので、そこは私を信じてもらえると嬉しいです😊<br><br>
+      かっちりした写真が撮りたいというご希望ももちろん承っておりますので、撮影イメージはぜひご共有ください。
+    </p>
+
+    <div class="request-card">
+      <h4>🌟 私からお願いしたいこと</h4>
+      <p>お子様が少し暴走してしまったり、イヤイヤしてしまっても、優しく見守ってあげてください。怒ってしまったりすると、大人も子供もみんな笑顔ではなくなってしまいます😢<br>
+      休憩を挟みながらお子様のご機嫌に寄り添いつつ進めていきますので、大人チームで一緒に頑張りましょう！</p>
+      <p>お子様が転んでしまったり泣いてしまっても、それもその日の大切な思い出。そのままお写真に残すことが多いのですが、ご希望されない場合は事前にお知らせください。</p>
+    </div>
+  </section>
+
+  <!-- CANCEL -->
+  <section class="section" id="cancel">
+    <h2 class="section-title"><span>🚨</span> キャンセル・延期時の対応について</h2>
+    <div class="info-box">
+      <strong>お支払いはマイページからお願いします🙏</strong>
+      納品後のお写真の確認なども、すべてマイページからご確認いただけます。
+    </div>
+    <p style="font-size:14px; margin-bottom:14px;">延期・キャンセルについては基本的に別途料金をいただいております。詳細はラブグラフのページをご確認ください。</p>
+    <p style="font-size:13px; color:#666; margin-bottom:14px;">延期サポートをつけてくださっている場合は、一度のみ延期料がかかりませんのでご安心ください！</p>
+
+    <details class="toggle-box">
+      <summary>🌸 桜など、季節のお花と撮りたい方へ</summary>
+      <div class="toggle-body">
+        予約日に開花していないこともあるかもしれませんが、天候理由での延期には該当しません。そのため、桜の開花を優先して延期される場合は、延期料がかかります（または延期サポート1回分を消化）。また、同様の依頼が多く、延期日に私の予定が空いていない可能性もありますので、その点ご留意いただけますと幸いです。
+      </div>
+    </details>
+  </section>
+
+  <!-- FLOW -->
+  <section class="section" id="flow">
+    <h2 class="section-title"><span>✉️</span> 納品までの流れ</h2>
+    <ol class="flow">
+      <li>
+        <div class="flow-num"></div>
+        <div class="flow-content">
+          <h4>お支払い</h4>
+          <p>撮影日前までにお支払いが確認できないと、撮影にお伺いすることができません。マイページよりお早めのご対応をお願いいたします。（メールでもご案内が届きます。）</p>
+        </div>
+      </li>
+      <li>
+        <div class="flow-num"></div>
+        <div class="flow-content">
+          <h4>ヒアリング</h4>
+          <p>カウンセリングシートでは把握しきれなかった内容を別途お聞きします。イメージの共有や不安点は、すべてお気軽にお伝えください。Zoom等での顔合わせもできますのでご希望の場合は教えてください。</p>
+        </div>
+      </li>
+      <li>
+        <div class="flow-num"></div>
+        <div class="flow-content">
+          <h4>撮影</h4>
+          <p>ご希望イメージや事前ヒアリングをもとに撮影します。適宜お写真をお見せしますので、「もっとこうしたい」「こんなポージングも撮りたい」など遠慮なくお申し付けください。</p>
+        </div>
+      </li>
+      <li>
+        <div class="flow-num"></div>
+        <div class="flow-content">
+          <h4>速報写真の共有（10枚前後）</h4>
+          <p>お色味や明るさの確認をしていただきます。本納品ではありませんが、SNSへの掲載も構いません。載せる場合は私をメンションしてくれると嬉しいです！</p>
+        </div>
+      </li>
+      <li>
+        <div class="flow-num"></div>
+        <div class="flow-content">
+          <h4>納品</h4>
+          <p>ラブグラフのシステムを通じて納品します。ご満足いただけたらレビューもいただけると励みになります✨ 公開を許可していただけた場合は、私のInstagramでも紹介させていただくかもしれません🙇</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <footer class="footer">
+    <p>ご不明な点はお気軽にメッセージください</p>
+    <p style="margin-top:6px;"><a href="https://www.instagram.com/manamin__photo/">@manamin__photo</a></p>
+    <p style="margin-top:4px;">まなみん（佐藤愛美）</p>
+  </footer>
+
+</div>
